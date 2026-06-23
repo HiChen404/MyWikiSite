@@ -1,0 +1,477 @@
+/* ============================================================
+ * 网站导航 - 简洁优雅仪表盘风格
+ * 配色克制、留白充足、subtle border,告别浮夸光晕
+ * ============================================================ */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 3rem;
+  min-height: calc(100vh - 200px);
+}
+
+/* ----------------------------- 左侧栏 ----------------------------- */
+
+.sidebar {
+  position: sticky;
+  top: 5rem;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem 1.25rem;
+  border-right: 1px solid var(--ifm-color-emphasis-200);
+  height: max-content;
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
+}
+
+.sidebarHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.sidebarAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.sidebarTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ifm-heading-color);
+  letter-spacing: 0.01em;
+}
+
+.sidebarSubtitle {
+  font-size: 0.78rem;
+  color: var(--ifm-color-emphasis-600);
+  margin-top: 2px;
+}
+
+/* 搜索框 */
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-500);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.55rem 3rem 0.55rem 2.15rem;
+  font-size: 0.875rem;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font-family: inherit;
+}
+
+.searchInput::placeholder {
+  color: var(--ifm-color-emphasis-500);
+}
+
+.searchInput:focus {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.searchKbd {
+  position: absolute;
+  right: 0.6rem;
+  padding: 1px 6px;
+  font-size: 0.7rem;
+  font-family: inherit;
+  color: var(--ifm-color-emphasis-600);
+  background: var(--ifm-background-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* 分类列表 */
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.categoryItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--ifm-color-emphasis-700);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  font-family: inherit;
+  text-align: left;
+  width: 100%;
+}
+
+.categoryItem:hover {
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-heading-color);
+}
+
+.categoryItem:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+.categoryItemActive {
+  background: var(--ifm-color-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.categoryItemActive:hover {
+  background: var(--ifm-color-primary);
+  color: #ffffff;
+  filter: brightness(1.05);
+}
+
+.categoryItemName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.categoryItemCount {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-emphasis-700);
+  font-weight: 500;
+}
+
+.categoryItemActive .categoryItemCount {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.sidebarFooter {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  font-size: 0.72rem;
+  color: var(--ifm-color-emphasis-500);
+  text-align: center;
+}
+
+/* ----------------------------- 主区域 ----------------------------- */
+
+.main {
+  padding-left: 2rem;
+  min-width: 0;
+}
+
+.mainHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.mainTitle {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ifm-heading-color);
+  margin: 0;
+  letter-spacing: 0.005em;
+}
+
+.mainSubtitle {
+  font-size: 0.875rem;
+  color: var(--ifm-color-emphasis-600);
+  margin: 4px 0 0 0;
+}
+
+.mainMeta {
+  flex-shrink: 0;
+}
+
+.mainMetaCount {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-emphasis-700);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ----------------------------- 书签卡片网格 ----------------------------- */
+
+.siteGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.siteCard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ifm-font-color-base);
+  transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+  position: relative;
+  min-width: 0;
+}
+
+.siteCard:hover {
+  border-color: var(--ifm-color-primary);
+  transform: translateY(-1px);
+  background: var(--ifm-background-color);
+}
+
+.siteCardPinned {
+  border-color: var(--ifm-color-primary);
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.siteCardPinned:hover {
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.siteCardStarred .siteCardTitle {
+  color: var(--ifm-color-primary-dark);
+}
+
+.siteCardIcon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.siteCardFavicon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--ifm-color-emphasis-100);
+  display: block;
+}
+
+.siteCardIconPlaceholder {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-primary);
+}
+
+.siteCardIconSvg {
+  font-size: 1rem;
+}
+
+.siteCardBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.siteCardTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ifm-heading-color);
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.siteCardStar {
+  font-size: 0.7rem;
+  color: #f59e0b;
+  flex-shrink: 0;
+}
+
+.siteCardDesc {
+  font-size: 0.78rem;
+  color: var(--ifm-color-emphasis-600);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.siteCardArrow {
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-400);
+  flex-shrink: 0;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.siteCard:hover .siteCardArrow {
+  color: var(--ifm-color-primary);
+  transform: translate(2px, -2px);
+}
+
+/* ----------------------------- B站UP主 / 友链 横向卡片列表 ----------------------------- */
+
+.upList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ----------------------------- 空状态 ----------------------------- */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 2rem;
+  text-align: center;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.emptyIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--ifm-color-emphasis-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.emptyIconSvg {
+  font-size: 1.25rem;
+  color: var(--ifm-color-emphasis-500);
+}
+
+.emptyText {
+  font-size: 0.95rem;
+}
+
+/* ----------------------------- 响应式 ----------------------------- */
+
+@media screen and (max-width: 996px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 1rem;
+    gap: 1.5rem;
+  }
+
+  .sidebar {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border: 1px solid var(--ifm-color-emphasis-200);
+    border-radius: 12px;
+    padding: 1rem;
+  }
+
+  .main {
+    padding-left: 0;
+  }
+
+  .mainHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  .dashboard {
+    padding: 1rem 0.75rem;
+  }
+
+  .sidebarHeader {
+    padding-bottom: 1rem;
+  }
+
+  .categoryList {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 0.4rem;
+    padding-bottom: 0.5rem;
+    scrollbar-width: thin;
+    margin: 0 -0.25rem;
+    padding-inline: 0.25rem;
+  }
+
+  .categoryItem {
+    flex: 0 0 auto;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .sidebarFooter {
+    display: none;
+  }
+
+  .siteGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .mainTitle {
+    font-size: 1.35rem;
+  }
+
+  .searchKbd {
+    display: none;
+  }
+}
+
+/* ----------------------------- 主题适配 ----------------------------- */
+
+[data-theme='dark'] .searchInput:focus {
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+}
+
+[data-theme='dark'] .siteCard:hover {
+  background: var(--ifm-color-emphasis-100);
+}
+
+[data-theme='dark'] .siteCardPinned {
+  background: rgba(96, 165, 250, 0.06);
+}
+
+[data-theme='dark'] .siteCardPinned:hover {
+  background: rgba(96, 165, 250, 0.1);
+}

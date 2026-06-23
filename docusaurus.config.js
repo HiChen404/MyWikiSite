@@ -1,32 +1,33 @@
 // @ts-nocheck
 // Note: type annotations allow type checking and IDEs autocompletion
 
+const path = require('path')
 const lightCodeTheme = require('prism-react-renderer/themes/github')
 const darkCodeTheme = require('prism-react-renderer/themes/dracula')
 const oceanicNext = require('prism-react-renderer/themes/oceanicNext')
 const duotoneLight = require('prism-react-renderer/themes/duotoneLight')
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: '数字生活 DigitalLife',
-  tagline: '这里是陈晨的知识库，欢迎访问~',
-  url: 'https://wiki.404Lab.top',
+  title: 'ZeroPointNine站',
+  tagline: '叹隙中驹，石中火，梦中身',
+  url: 'https://taohuayao8844.github.io',
   baseUrl: '/',
   onBrokenLinks: 'log',
   onBrokenMarkdownLinks: 'warn',
-  favicon: 'img/favicon.ico',
-  organizationName: '404Lab', // Usually your GitHub org/user name.
-  projectName: "Chen's Wiki", // Usually your repo name.
+  favicon: 'person/favicon.ico',
+  organizationName: 'taohuayao8844', // Usually your GitHub org/user name.
+  projectName: 'taohuayao8844.github.io', // Usually your repo name.
   i18n: {
     defaultLocale: 'zh-cn',
     locales: ['zh-cn'],
   },
-  scripts:[
+  scripts: process.env.track_url ? [
      {
       src: process.env.track_url,
       'data-website-id':process.env.track_id,
       async: true,
     }
-  ],
+  ] : [],
   presets: [
     [
       'classic',
@@ -39,19 +40,33 @@ const config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: require.resolve('./sidebars.js'),
-          // Please change this to your repo.
-          editUrl: 'https://github.com/HiChen404/MyWikiSite/tree/master/',
+          // 指向当前个人仓库，便于后续维护文档来源
+          editUrl: 'https://github.com/taohuayao8844/taohuayao8844.github.io/tree/main/',
+          // 配置 Markdown 支持 LaTeX 公式
+          remarkPlugins: [require('remark-math')],
+          rehypePlugins: [
+            [require('rehype-katex'), {
+              strict: false,
+              throwOnError: false,
+              output: 'html',
+              displayMode: false,
+            }],
+          ],
         },
         blog: {
           showReadingTime: true,
-          // Please change this to your repo.
-          editUrl: 'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
-        },
-        pages: {
-          path: 'src/pages',
-          routeBasePath: '/home',
-
-          // ... configuration object here
+          // 指向当前个人仓库，便于后续维护博客来源
+          editUrl: 'https://github.com/taohuayao8844/taohuayao8844.github.io/tree/main/',
+          // 配置博客支持 LaTeX 公式
+          remarkPlugins: [require('remark-math')],
+          rehypePlugins: [
+            [require('rehype-katex'), {
+              strict: false,
+              throwOnError: false,
+              output: 'html',
+              displayMode: false,
+            }],
+          ],
         },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
@@ -59,42 +74,76 @@ const config = {
       }),
     ],
   ],
+  plugins: [
+    [
+      require.resolve('@easyops-cn/docusaurus-search-local'),
+      {
+        indexDocs: true,
+        indexBlog: true,
+        indexPages: false,
+        docsRouteBasePath: '/',
+        blogRouteBasePath: '/blog',
+        language: ['zh', 'en'],
+        hashed: 'filename',
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+        searchBarPosition: 'right',
+      },
+    ],
+    function searchPageAliasPlugin() {
+      return {
+        name: 'search-page-alias-plugin',
+        configureWebpack() {
+          return {
+            resolve: {
+              alias: {
+                '@theme/SearchPage': path.resolve(__dirname, './src/theme/SearchPage/index.js'),
+              },
+            },
+          }
+        },
+      }
+    },
+  ],
+
+  // 添加 KaTeX CSS 样式
+  stylesheets: [
+    {
+      href: 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css',
+      type: 'text/css',
+      integrity: 'sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV',
+      crossorigin: 'anonymous',
+    },
+  ],
 
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      algolia: {
-        // The application ID provided by Algolia
-        appId: 'L4NYMVDYG7',
-
-        // Public API key: it is safe to commit it
-        apiKey: '2dc197c65a9a3bc16515f64933bb50b5',
-
-        indexName: 'wiki-404lab-top',
-
-        // Optional: see doc section below
-        // contextualSearch: true,
-      },
-
       navbar: {
-        title: '404Lab Wiki',
-        logo: {
-          alt: 'My Site Logo',
-          src: 'img/favicon.ico',
-        },
+        title: 'ZeroPointNine站',
         items: [
           {
-            type: 'doc',
-            docId: 'intro',
-            position: 'right',
+            to: '/A_%E5%86%99%E5%9C%A8%E5%89%8D%E9%9D%A2',
             label: '📗Wiki',
+            position: 'left',
           },
-          { to: '/blog', label: '👨🏻‍💻Blog', position: 'right' },
-          { to: '/home', label: '🏡Home', position: 'right' },
-
           {
-            href: 'https://404Lab.top',
-            label: 'More',
+            to: '/blog',
+            label: '📝博客',
+            position: 'left',
+          },
+          {
+            to: '/bookmarks',
+            label: '📑导航',
+            position: 'left',
+          },
+          {
+            to: '/files',
+            label: '📁文件',
+            position: 'left',
+          },
+          {
+            type: 'search',
             position: 'right',
           },
         ],
@@ -107,7 +156,11 @@ const config = {
             items: [
               {
                 label: 'Wiki',
-                to: '/',
+                to: '/A_%E5%86%99%E5%9C%A8%E5%89%8D%E9%9D%A2',
+              },
+              {
+                label: '导航',
+                to: '/bookmarks',
               },
             ],
           },
@@ -115,34 +168,22 @@ const config = {
             title: 'Contact',
             items: [
               {
-                label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
+                label: 'GitHub',
+                href: 'https://github.com/taohuayao8844/taohuayao8844.github.io',
               },
               {
-                label: 'Discord',
-                href: 'https://discordapp.com/invite/docusaurus',
+                label: '微博',
+                href: 'https://weibo.com/u/5920416195',
               },
               {
-                label: 'Wechat Channel',
-                href: 'https://mp.weixin.qq.com/s/ytNsiyIjCb-URVLY90uSMw',
-              },
-            ],
-          },
-          {
-            title: 'More',
-            items: [
-              {
-                label: 'Blog',
-                to: '/blog',
-              },
-              {
-                label: 'Telegram Channel',
-                href: 'https://t.me/EnjoyDigitalLife',
+                label: 'Bilibili',
+                href: 'https://space.bilibili.com/396104992?spm_id_from=333.1007.0.0',
               },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Chen's Project, Inc.`,
+        copyright:
+          '© 2025 ZERO_POINT_NINE  |  <a href="https://www.beian.gov.cn/portal/query/index" target="_blank" rel="noopener noreferrer">浙ICP备2025202341号</a>',
       },
       prism: {
         theme: lightCodeTheme,
@@ -154,18 +195,14 @@ const config = {
         minHeadingLevel: 2,
         maxHeadingLevel: 5,
       },
-      announcementBar: {
-        id: 'support_us',
-        content:
-          '🚀 如果你觉得还不错, 就给一个 ⭐️ Start 吧 ~ <a target="_blank" rel="noopener noreferrer" href="https://github.com/HiChen404/MyWikiSite/tree/master/">Click here</a> ',
-        backgroundColor: '#fafbfc',
-        textColor: '#091E42',
-        isCloseable: false,
-      },
       metadata: [
         {
-          name: '这是一个共享的知识库(Wiki Database)，内容涉及软件分享，学习笔记(JavaScript,Vue,Python,Go,Flutter,React)，搞机技巧，互联网冲浪技巧等内容',
-          content: 'Wiki Database,JavaScript,Vue,Python,Go,Flutter,React,破解,技巧,搞机,知识库,Github,黑客,iOS,iPhone',
+          name: 'description',
+          content: 'ZeroPointNine 的个人博客与知识整理站，记录学习、生活与思考。',
+        },
+        {
+          rel: 'apple-touch-icon',
+          href: '/person/apple-touch-icon.png',
         },
       ],
     }),
