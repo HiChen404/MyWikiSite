@@ -129,7 +129,7 @@
   - [Torrent downloads and distributions for IP](http://iknowwhatyoudownload.com/) - 查你这个 IP 下载过哪些磁力链接 🔗 (太缺德了 😂)
 
 - **混合查询**
-  - [Username Search](https://usersearch.org/) - 找到用户名、电子邮件地址或电话号码背后的人。
+  - [Username Search](https://usersearch.com/) - 找到用户名、电子邮件地址或电话号码背后的人。
   - [n0tr00t/Sreg](https://github.com/n0tr00t/Sreg) - 使用者通过输入 email、phone、username 的返回用户注册的所有互联网信息.
 
 ---
